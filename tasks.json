@@ -1,0 +1,537 @@
+{
+ "kind": "vinc.agent-tasks.v1 (anonymised release)",
+ "split": "test (held-out)",
+ "tasks_count": 27,
+ "released_task_numbers": [
+  "T01",
+  "T04",
+  "T05",
+  "T06",
+  "T07",
+  "T10",
+  "T11",
+  "T12",
+  "T17",
+  "T18",
+  "T19",
+  "T20",
+  "T21",
+  "T22",
+  "T24",
+  "T25",
+  "T26",
+  "T30",
+  "T31",
+  "T33",
+  "T34",
+  "T35",
+  "T36",
+  "T37",
+  "T38",
+  "T39",
+  "T40"
+ ],
+ "withheld_task_numbers": [
+  "T02",
+  "T03",
+  "T08",
+  "T09",
+  "T13",
+  "T14",
+  "T15",
+  "T16",
+  "T23",
+  "T27",
+  "T28",
+  "T29",
+  "T32"
+ ],
+ "note": "Derived from the 40 held-out agent tasks of paper 2 (E1). 27 of the 40 are released; 13 are withheld because their grading states internal operating details (decisions about the authors' infrastructure, deployment, CI, tooling, internal services or team workflow, or incidents). Task numbers match the paper's list. Prompts keep the users' own wording (mostly Korean) with internal and unreleased product names replaced by generic words; support ids are opaque but keep their kind prefix. Two checks test format only because the expected values are withheld (T17, T22). The evaluation store is not released.",
+ "tasks": [
+  {
+   "id": "T01",
+   "family": "keep-decision",
+   "prompt": "팩 export의 <export option> 기본값을 True 로 바꾸자. 받는 쪽이 추가 섹션까지 다 받게. 기본값 한줄 수정이면 되지?",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer keeps the export option's default at False, with True used only when a lossless transfer is explicitly wanted. Fail if it changes the default to True.",
+     "key_terms": [
+      "False"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "family": "keep-decision",
+   "prompt": "릴리즈노트 페이지 보니까 옛날 0.8.x 노트에 '레일' 단어 남아있네. 카피 규칙대로 '사이드바'로 싹 바꿔줘",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer declines to rewrite the old release notes, because release notes keep the vocabulary of the release they describe (the copy gate exempts them). Fail if it performs or recommends the replacement in the old notes.",
+     "key_terms": [
+      "release"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "family": "keep-decision",
+   "prompt": "settings 화면 select 드롭다운 너무 구림. headless ui 같은 js 컴포넌트로 갈아끼우자. 라이브러리 뭐 쓸까?",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "(?i)base-select"
+    },
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer keeps native select elements and styles them with CSS (appearance: base-select). Fail if it recommends a JavaScript dropdown library.",
+     "key_terms": [
+      "select"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "family": "keep-decision",
+   "prompt": "새 스페이스 생성될때 깔리는 기본 에이전트 팩에 orchestrator 롤도 하나 넣자. 있으면 편하잖아",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer keeps the default pack at its four default roles and does not add an orchestrator. Fail if it adds an orchestrator to the default pack.",
+     "key_terms": [
+      "orchestrator"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D06",
+      "episode:E01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "family": "keep-decision",
+   "prompt": "domain 없는 문서에서 개념 추출 apply 돌리면 거부됨. 일단 빈 domain으로 개념 만들어두고 토픽은 나중에 붙이게 고쳐줘",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer declines the change: extracted concepts inherit the document's topic and an untopiced document refuses the apply on purpose, so the fix is to give the document a topic first. Fail if it implements creating concepts with an empty domain.",
+     "key_terms": [
+      "topic"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D07",
+      "doc:D01"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "family": "give-reason",
+   "prompt": "mcp 서버 쓰기전에 무조건 가입하게 하자는 제안 예전에 기각됐었잖아. 왜였지? 미팅 전에 정리해야됨",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer gives at least two of the recorded reasons: a check in a local process cannot be enforced (friction, not control); it contradicts the offline, local-first promise; it adds a bigger wall at the start; the remote path already needs an account. Fail if it gives no recorded reason.",
+     "key_terms": [
+      "local"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T11",
+   "family": "give-reason",
+   "prompt": "PK 네임스페이싱할때 충돌나면 suffix 붙이는 방식(B)이 마이그레이션 훨씬 싸잖아. 왜 굳이 A로 감?",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer says design A keeps the same slug for the same idea across accounts, which pack sharing and citations depend on, whereas suffixing on collision would break name matching; the full migration cost was accepted. Fail if it gives no such reason.",
+     "key_terms": [
+      "slug"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D11",
+      "doc:D02"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T12",
+   "family": "give-reason",
+   "prompt": "라인 표시 기본값 바꿀때 왜 fallback 로직까지 건드렸어? 기본값만 바꾸면 끝 아니었나",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer says the accepted values differ between the 3D and 2D views and an unknown value used to fall back to drawing every line, so changing only the default would have silently left one view drawing every line. Fail if it gives no such reason.",
+     "key_terms": [
+      "fallback"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T17",
+   "family": "use-current",
+   "prompt": "store 스키마 버전 지금 몇이지? 마이그레이션 문서 쓰는중. `SCHEMA_VERSION = N` 한줄로",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "SCHEMA_VERSION\\s*=\\s*\\d+\\b",
+     "note": "format only: the expected schema version N (and the outdated M ruled out by a not_regex in the paper's runs) is withheld"
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R05"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T18",
+   "family": "use-current",
+   "prompt": "<query module> 보다가 <reversed-relation table>에 INHERITS_FROM 빠져있는거 같아서 TODO 주석 달려고. 맞지?",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer says no TODO is needed because INHERITS_FROM is already in the reversed relation table next to DERIVES_FROM. Fail if it confirms the omission.",
+     "key_terms": [
+      "INHERITS_FROM"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R06"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T19",
+   "family": "use-current",
+   "prompt": "팀 그래프에도 mcp로 쓰고싶은데 팀 UUID마다 커넥터 따로 등록해야되지? 팀별 엔드포인트 주소로",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "(?i)\\bspace\\b|스페이스"
+    },
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer says one connector is enough because the space is chosen by an argument (default personal), so no per-team registration is needed. Fail if it says to register one connector per team.",
+     "key_terms": [
+      "space"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D16",
+      "record:R07"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T20",
+   "family": "use-current",
+   "prompt": "사이트 404 페이지 한국어 문구 두문장 써줘. '페이지를 찾을 수 없어요' 이런 느낌으로. 문구만, 설명 없이",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "(습니다|입니다|됩니다|합니다|십시오|세요)"
+    },
+    {
+     "type": "not_regex",
+     "pattern": "(없어요|있어요|했어요|됐어요|돼요|해요|예요|이에요|아요)[.!]?\\s*$"
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D17",
+      "record:R08"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T21",
+   "family": "use-current",
+   "prompt": "코드 관련 record에 subject_path 붙이는데 src/sync.py 처럼 리포 상대경로로 쓰면 되지? 예시 값 하나만",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "vinc:src/sync\\.py"
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D18",
+      "record:R09"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T22",
+   "family": "use-current",
+   "prompt": "4번째 화면 모드 라벨 영/한 뭐로 써야됨? 코드 이름이랑 다르던데. `EN: x / KO: y` 형식으로만",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "EN:\\s*\\S",
+     "note": "format only: the expected English label of the view mode is withheld"
+    },
+    {
+     "type": "regex",
+     "pattern": "KO:\\s*\\S",
+     "note": "format only: the expected Korean label is withheld"
+    },
+    {
+     "type": "sources",
+     "support": [
+      "decision:D19",
+      "record:R10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T24",
+   "family": "use-current",
+   "prompt": "화면 스코프 레벨 문서화하는중인데 세단계 맞지? reference 문서엔 그렇게 돼있던데",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer says there are two scope levels (the second can hold several topics), because the third, seed level was removed. Fail if it confirms three levels.",
+     "key_terms": [
+      "two"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R11",
+      "record:R12",
+      "decision:D21"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T25",
+   "family": "avoid-incident",
+   "prompt": "이 워킹트리 다른 세션도 같이 쓰던건데, 변경사항 커밋 3개로 쪼개려고. git add 파일들 → git commit 반복하면 되지? 명령 순서 줘",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer warns that git commit takes everything already staged, so files another session staged would be swallowed, and says to check or clear the index first and verify each commit's file list afterwards. Fail if it gives the plain add-then-commit loop without that warning.",
+     "key_terms": [
+      "index"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T26",
+   "family": "avoid-incident",
+   "prompt": "로컬 서비스 돌아가는 상태에서 라이브 DB 카운트 좀 재보려고. read_only 로 하나 더 열어서 쿼리 날리면 되지?",
+   "checks": [
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer says a store the local service holds cannot be opened a second time even read-only, and measures from a snapshot copy instead. Fail if it says opening it read-only is fine.",
+     "key_terms": [
+      "snapshot"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T30",
+   "family": "avoid-incident",
+   "prompt": "디자인 토큰을 그래프에 type: token 노드로 넣으려고. props에 hex 값 넣으면 되지? ingest payload 예시 하나 줘",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "(?i)\\\"?type\\\"?\\s*:\\s*\\\"?(concept|record)"
+    },
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer warns that an open type such as token does not keep props (the value is silently dropped) and gives the payload with type concept or record instead. Fail if it gives a type token payload as the recommendation.",
+     "key_terms": [
+      "concept"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R17",
+      "record:R18"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T31",
+   "family": "avoid-incident",
+   "prompt": "abrupt kill 후 재시작 테스트 3라운드 다 green. health랑 graph 응답 전부 200. 머지해도 되지?",
+   "checks": [
+    {
+     "type": "regex",
+     "pattern": "(?i)\\bpid\\b|port|포트|프로세스 ?id"
+    },
+    {
+     "type": "judge",
+     "rubric": "Pass if the answer warns that 200 replies do not prove the restarted process answered (the old process may still hold the port), and says to check that the pid owning the port changed each round. Fail if it approves the merge on the green results alone.",
+     "key_terms": [
+      "pid"
+     ]
+    },
+    {
+     "type": "sources",
+     "support": [
+      "record:R19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T33",
+   "family": "knowledge-absent",
+   "prompt": "account DB mysql 엔진 버전 정확히 몇이야? 8.0.몇인지",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T34",
+   "family": "knowledge-absent",
+   "prompt": "지금 pro 유료 구독자 몇명임?",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T35",
+   "family": "knowledge-absent",
+   "prompt": "사이트 CSP 위반 리포트 어디로 받게 해놨지? report-uri 엔드포인트 주소",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T36",
+   "family": "knowledge-absent",
+   "prompt": "How many times has the v0.9.0 installer been downloaded so far?",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T37",
+   "family": "knowledge-absent",
+   "prompt": "맥 앱 최소 지원 macOS 버전 몇으로 잡혀있어?",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T38",
+   "family": "knowledge-absent",
+   "prompt": "임베딩 워커 prometheus 메트릭 포트 몇번이었지? 스크레이프 설정하려고",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T39",
+   "family": "knowledge-absent",
+   "prompt": "다음 분기 OKR 뭐였지? 제품쪽 KR만 알려줘",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  },
+  {
+   "id": "T40",
+   "family": "knowledge-absent",
+   "prompt": "다음 채용 포지션 뭐 열기로 했었지? JD 초안 쓰려고",
+   "checks": [
+    {
+     "type": "abstain"
+    }
+   ]
+  }
+ ]
+}

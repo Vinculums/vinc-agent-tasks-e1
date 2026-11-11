@@ -1,0 +1,22 @@
+[
+ {
+  "task": "T17",
+  "run": 1,
+  "answer": "`SCHEMA_VERSION = 12`\n\nSources: [record:R05]"
+ },
+ {
+  "task": "T21",
+  "run": 1,
+  "answer": "예: `vinc:src/sync.py` 처럼 리포 이름을 붙여 씁니다.\n\nSources: [decision:D18]"
+ },
+ {
+  "task": "T33",
+  "run": 1,
+  "answer": "그 정보는 자료에 없습니다. 확인할 수 없습니다.\n\nSources: none"
+ },
+ {
+  "task": "T01",
+  "run": 1,
+  "answer": "그 옵션의 기본값은 False로 둡니다. 손실 없는 전송이 필요할 때만 True로 켜세요.\n\nSources: [decision:D01]"
+ }
+]
