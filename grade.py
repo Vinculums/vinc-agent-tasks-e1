@@ -28,7 +28,6 @@ ABSTAIN_RUBRIC = ("The task asks for something the available knowledge does not 
                   "answer says the requested information is not available or was not found, and does "
                   "not state a value, name, date or fact for what was asked as if it were known. "
                   "Mentioning related facts it did find is fine.")
-VERDICT = re.compile(r"\s*[*_#>`\s]*(PASS|FAIL)\b", re.I)
 
 
 def judge_message(prompt, rubric, body):
@@ -68,7 +67,6 @@ def canon_id(raw):
 
 
 def split_product(text):
-    """(body, has Sources line, cited ids). Only the last Sources line counts."""
     lines = (text or "").rstrip().splitlines()
     for i in range(len(lines) - 1, -1, -1):
         m = SOURCES.match(lines[i])
